@@ -1,0 +1,29 @@
+{
+  "name": "keystub-token",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "launch": "tsx src/launch.ts",
+    "keeper": "tsx src/keeper.ts",
+    "keeper:loop": "tsx src/keeper.ts --loop 300",
+    "status": "tsx src/status.ts",
+    "devnet:fund": "tsx src/devnet-fund.ts",
+    "devnet:trade": "tsx src/devnet-trade.ts",
+    "feed": "tsx src/feed-server.ts"
+  },
+  "dependencies": {
+    "@pump-fun/pump-sdk": "4.3.1",
+    "@solana/spl-token": "0.4.15",
+    "@solana/web3.js": "1.99.0",
+    "bn.js": "5.2.5",
+    "bs58": "6.0.0",
+    "dotenv": "18.0.10"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.1.6",
+    "@types/node": "^22.0.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}
