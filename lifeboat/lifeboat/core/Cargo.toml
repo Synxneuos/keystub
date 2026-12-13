@@ -1,0 +1,11 @@
+[package]
+name = "lifeboat-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Lifeboat: account layouts, signed messages and the authorization rules shared by the onchain program and the clients"
+
+[dependencies]
+solana-falcon512 = { workspace = true }
+solana-ml-dsa = { workspace = true }
+sha2 = { workspace = true }

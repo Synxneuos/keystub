@@ -1,0 +1,19 @@
+[package]
+name = "lifeboat-program"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Lifeboat onchain program: post-quantum vault with multi-scheme recovery keys and a scheme kill-switch"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+lifeboat-core = { workspace = true }
+pinocchio = { workspace = true, features = ["account-resize", "cpi"] }
+pinocchio-system = { workspace = true, features = ["account-resize"] }
+solana-address = { version = "2.6.0", features = ["copy", "curve25519"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

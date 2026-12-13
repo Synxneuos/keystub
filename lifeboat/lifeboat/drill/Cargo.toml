@@ -1,0 +1,15 @@
+[package]
+name = "lifeboat-drill"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Q-Day Drill: runs Lifeboat's onchain rules against real post-quantum keys through every break scenario"
+
+[dependencies]
+lifeboat-core = { workspace = true }
+lifeboat-sdk = { workspace = true }
+
+[[bin]]
+name = "qday-drill"
+path = "src/main.rs"

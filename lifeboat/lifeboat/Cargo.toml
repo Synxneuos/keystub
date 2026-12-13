@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = ["core", "sdk", "program", "drill"]
+default-members = ["core", "sdk", "drill"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+lifeboat-core = { path = "core" }
+lifeboat-sdk = { path = "sdk" }
+solana-falcon512 = "0.2.1"
+solana-ml-dsa = { git = "https://github.com/blueshift-gg/solana-ml-dsa", rev = "5a9aec2" }
+sha2 = { version = "0.10", default-features = false }
+pinocchio = { version = "0.11.0", default-features = false }
+pinocchio-system = "0.6.1"
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+
+[profile.release.package.solana-ml-dsa]
+overflow-checks = false
+
+[profile.release.package.solana-shake]
+overflow-checks = false

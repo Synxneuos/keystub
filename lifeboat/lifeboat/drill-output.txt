@@ -1,0 +1,36 @@
+LIFEBOAT  Q-Day Drill
+Post-quantum recovery keys for Solana, tested against a simulated quantum break.
+
+[1] One seed phrase, three post-quantum keys
+    PASS  Falcon-512 897 B, ML-DSA-44 1312 B, SLH-DSA-128s 32 B public keys, re-derived identically
+
+[2] Open a vault and register every backup
+    PASS  Falcon key stored (proof of possession checked onchain)
+    PASS  ML-DSA-44 committed by hash, SLH-DSA-128s key stored: fixed forever
+    PASS  deposited 10.00 SOL
+
+[3] Normal day: owner spends with Ed25519 + Falcon
+    PASS  sent 1 SOL, vault holds 9.00 SOL
+
+[4] Q-Day: an attacker recovers the owner's Ed25519 private key
+    BLOCKED  attacker signs as owner, drain attempt  (BadSignature)
+    BLOCKED  attacker tries to re-register the vault with their keys  (AlreadyInitialized)
+    vault still holds 9.00 SOL
+
+[5] Guardian marks Ed25519 broken: vault becomes post-quantum only
+    PASS  owner spends with Falcon alone, vault holds 8.00 SOL
+
+[6] Lattice scare: Falcon-512 is marked broken too
+    BLOCKED  a mathematically valid Falcon signature (what a forger would make)  (MlDsaNotActivated)
+
+[7] Switch to the pre-committed ML-DSA-44 key
+    BLOCKED  attacker tries to activate their own ML-DSA key  (CommitmentMismatch)
+    PASS  owner's committed ML-DSA-44 key activated in 3 transactions, by anyone
+    PASS  owner recovers 3 SOL with ML-DSA-44: same vault address, no migration, vault holds 5.00 SOL
+    BLOCKED  attacker's ML-DSA signature  (BadSignature)
+
+[8] Worst case: every lattice scheme broken
+    BLOCKED  all spending pauses: funds freeze, never leak  (NoSafeScheme)
+    PASS  owner can still prove ownership with the hash-based SLH-DSA-128s backup (7,856 B signature)
+
+Result: attacker got 0 SOL. Owner kept control through three breaks. Vault holds 5.00 SOL.
